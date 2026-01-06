@@ -1,6 +1,6 @@
-# Labeling Guide for E-Commerce NER Project (v0.1)
+# Labeling Guide for E-Commerce NER Project (v0.2)
 
-- [Labeling Guide for E-Commerce NER Project (v0.1)](#labeling-guide-for-e-commerce-ner-project-v01)
+- [Labeling Guide for E-Commerce NER Project (v0.2)](#labeling-guide-for-e-commerce-ner-project-v02)
   - [Introduction](#introduction)
   - [Task Guidelines](#task-guidelines)
   - [Entity-Specific Examples](#entity-specific-examples)
@@ -13,6 +13,7 @@
   - [Span-Selection Rules](#span-selection-rules)
   - [Confidence Field](#confidence-field)
   - [Ambiguity Rules](#ambiguity-rules)
+    - [Misspellings](#misspellings)
     - [Conflict Resolution](#conflict-resolution)
     - [Common Ambiguous Cases](#common-ambiguous-cases)
 
@@ -47,19 +48,19 @@ Entity Types
 
 **Include:**
 
-* Full product names.
-* Model names that are part of the product.
+- Full product names.
+- Model names that are part of the product.
 
 **Exclude:**
 
-* Generic references (e.g., “the product”, “item”)
-* Brand names, unless they are clearly a part of the product. (e.g., “Nintendo Switch 2 System” – “Nintendo” is included in the product label).
+- Generic references (e.g., “the product”, “item”)
+- Brand names, unless they are clearly a part of the product. (e.g., “Nintendo Switch 2 System” – “Nintendo” is included in the product label).
 
 **Examples:**
 
-* “EarPods Headphones” -> `PRODUCT` — (Notice that “Apple” was excluded from the product label).
-* “Quencher H2.0 Tumbler” -> `PRODUCT`
-* “Nintendo Switch 2 System” -> `PRODUCT` — (An example where the brand name is part of the product).
+- “EarPods Headphones” -> `PRODUCT` — (Notice that “Apple” was excluded from the product label).
+- “Quencher H2.0 Tumbler” -> `PRODUCT`
+- “Nintendo Switch 2 System” -> `PRODUCT` — (An example where the brand name is part of the product).
 
 **Rule:** Annotate the first or most descriptive mention only. If the same product is referred to multiple times using different wording, annotate only the most descriptive mention and ignore subsequent references. For example, when comparing "USB Charger" to "USB-C Charging Cable", the latter (USB-C Charging Cable) should be the only product label.
 
@@ -71,17 +72,17 @@ Entity Types
 
 **Include:**
 
-* Manufacturer names.
-* Brand names that are explicitly mentioned.
+- Manufacturer names.
+- Brand names that are explicitly mentioned.
 
 **Exclude:**
 
-* Retailers, unless they are also the brand.
+- Retailers, unless they are also the brand.
 
 **Examples:**
 
-* “Samsung” -> `BRAND`
-* “Sony” -> `BRAND`
+- “Samsung” -> `BRAND`
+- “Sony” -> `BRAND`
 
 ---
 
@@ -91,21 +92,21 @@ Entity Types
 
 **Include:**
 
-* Prices with currency symbols.
-* Spelt-out prices.
-* Discounted prices.
+- Prices with currency symbols.
+- Spelt-out prices.
+- Discounted prices.
 
 **Exclude:**
 
-* Percentages (15% off)
-* Implied prices or calculated values
-* Quantity-based promotions (2 for $4 -> annotate `$4` only)
+- Percentages (15% off)
+- Implied prices or calculated values
+- Quantity-based promotions (2 for $4 -> annotate `$4` only)
 
 **Examples:**
 
-* “$29.99” -> `PRICE`
-* “USD 130” -> `PRICE`
-* “Twenty ninety-nine” -> `PRICE`
+- “$29.99” -> `PRICE`
+- “USD 130” -> `PRICE`
+- “Twenty ninety-nine” -> `PRICE`
 
 ---
 
@@ -115,17 +116,17 @@ Entity Types
 
 **Include:**
 
-* Material, capacity, compatibility
-* Technical specs that are clearly descriptive. (No marketing claims).
+- Material, capacity, compatibility
+- Technical specs that are clearly descriptive. (No marketing claims).
 
 **Exclude:**
 
-* Marketing language without concrete meaning, such as “20% more efficient”.
+- Marketing language without concrete meaning, such as “20% more efficient”.
 
 **Examples:**
 
-* “128GB storage” -> `FEATURE`
-* “Wi-Fi 6E” -> `FEATURE`
+- “128GB storage” -> `FEATURE`
+- “Wi-Fi 6E” -> `FEATURE`
 
 ---
 
@@ -135,19 +136,19 @@ Entity Types
 
 **Include:**
 
-* The name of the specific color. This includes:
-  * Single colors (Black, White)
-  * Compound colors (Titanium Grey, Midnight Blue)
+- The name of the specific color. This includes:
+  - Single colors (Black, White)
+  - Compound colors (Titanium Grey, Midnight Blue)
 
 **Exclude:**
 
-* Materials, unless clearly used as color. For example, “titanium frame” would be a `FEATURE`, not a `COLOR`!
-* Metaphorical descriptions, such as “ocean-inspired hues”.
+- Materials, unless clearly used as color. For example, “titanium frame” would be a `FEATURE`, not a `COLOR`!
+- Metaphorical descriptions, such as “ocean-inspired hues”.
 
 **Examples:**
 
-* “Rose Gold” -> `COLOR`
-* “Black” -> `COLOR`
+- “Rose Gold” -> `COLOR`
+- “Black” -> `COLOR`
 
 **Rule:**
 If a multi-word phrase clearly represents a single color option, annotate it as one `COLOR` span. Be sure to annotate colors separately from each other.
@@ -160,28 +161,28 @@ If a multi-word phrase clearly represents a single color option, annotate it as 
 
 **Include:**
 
-* Dimensions (E.g., 10 x 12cm, 12 inches)
-* Capacity (E.g., 500ml, 2L)
-* Apparel sizes (E.g., Size 10, Small)
+- Dimensions (E.g., 10 x 12cm, 12 inches)
+- Capacity (E.g., 500ml, 2L)
+- Apparel sizes (E.g., Size 10, Small)
 
 **Exclude:**
 
-* Size claims (typically used as marketing), such as “ultra compact”.
-* Vague size descriptors, such as “small” and “large,” unless part of a standardized size, such as apparel sizes.
+- Size claims (typically used as marketing), such as “ultra compact”.
+- Vague size descriptors, such as “small” and “large,” unless part of a standardized size, such as apparel sizes.
 
 **Examples:**
 
-* “15 x 20 Inch” -> SIZE
-* “Extra-Large” -> FEATURE
-* “Large enough for families” -> Do not annotate
+- “15 x 20 Inch” -> SIZE
+- “Extra-Large” -> FEATURE
+- “Large enough for families” -> Do not annotate
 
 ## Span-Selection Rules
 
 Annotate the smallest complete span that fully represents the entity.
 
-* Do not include surrounding punctuation unless necessary.
-* Avoid overlapping entities unless explicitly required.
-* Do not include unnecessary whitespace in your span.
+- Do not include surrounding punctuation unless necessary.
+- Avoid overlapping entities unless explicitly required.
+- Do not include unnecessary whitespace in your span.
 
 **Correct Example:**
 
@@ -189,15 +190,15 @@ Annotate the smallest complete span that fully represents the entity.
 
 **Incorrect Example:**
 
-`Google Chromecast (3rd Generation) Media Streamer - Black ` — Do not annotate the hyphen or the extra whitespaces here.
+`Google Chromecast (3rd Generation) Media Streamer - Black` — Do not annotate the hyphens or the extra whitespaces here.
 
 ## Confidence Field
 
 Each sample (data point) must include a confidence label. This will be used for evaluation and audit.
 
-* `High` - Clear entity, no ambiguity.
-* `Medium` - Minor uncertainty, guidelines still apply.
-* `Low` - Ambiguous case or borderline decision.
+- `High` - Clear entity, no ambiguity.
+- `Medium` - Minor uncertainty, guidelines still apply.
+- `Low` - Ambiguous case or borderline decision.
 
 If you cannot annotate a sample at all, label the confidence as `Low` and do not annotate.
 
@@ -206,6 +207,12 @@ If you cannot annotate a sample at all, label the confidence as `Low` and do not
 1. Do not infer missing information, and certainly do not “guess”.
 2. Annotate only what is explicitly stated in these guidelines.
 3. Mark confidence as `Low` if unsure.
+
+### Misspellings
+
+- Annotate as written, even if the word appears misspelled.
+- Annotate misspelled words if they **clearly** represent an entity.
+- Mark confidence as `Low` for any misspellings.
 
 ### Conflict Resolution
 
@@ -219,10 +226,10 @@ If still unclear, mark confidence as `Low` and do not annotate.
 
 ### Common Ambiguous Cases
 
-* Brand vs Product name overlap:
-  * “Apple Watch” -> `PRODUCT`
-  * “Apple” -> `BRAND`
-* Marketing terms:
-  * “Best-in-class performance” -> Do not annotate
-* Bundles:
-  * Annotate each product separately if clearly listed. E.g., `Android 15 Tablet` 30GB RAM 128GB ROM 1TB TF, 2025 Electronics Tablets 10.1 Inch 8000mAh with `Keyboard Mouse`, 2.0GHz, 5G WiFi, BT 5.0, GMS Certified, Incell Display, Gemini AI - Rose Gold/Pink
+- Brand vs Product name overlap:
+  - “Apple Watch” -> `PRODUCT`
+  - “Apple” -> `BRAND`
+- Marketing terms:
+  - “Best-in-class performance” -> Do not annotate
+- Bundles:
+  - Annotate each product separately if clearly listed. E.g., `Android 15 Tablet` 30GB RAM 128GB ROM 1TB TF, 2025 Electronics Tablets 10.1 Inch 8000mAh with `Keyboard Mouse`, 2.0GHz, 5G WiFi, BT 5.0, GMS Certified, Incell Display, Gemini AI - Rose Gold/Pink
