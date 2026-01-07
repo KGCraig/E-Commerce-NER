@@ -1,6 +1,6 @@
-# Labeling Guide for E-Commerce NER Project (v0.2)
+# Labeling Guide for E-Commerce NER Project (v0.3)
 
-- [Labeling Guide for E-Commerce NER Project (v0.2)](#labeling-guide-for-e-commerce-ner-project-v02)
+- [Labeling Guide for E-Commerce NER Project (v0.3)](#labeling-guide-for-e-commerce-ner-project-v03)
   - [Introduction](#introduction)
   - [Task Guidelines](#task-guidelines)
   - [Entity-Specific Examples](#entity-specific-examples)
@@ -16,6 +16,10 @@
     - [Misspellings](#misspellings)
     - [Conflict Resolution](#conflict-resolution)
     - [Common Ambiguous Cases](#common-ambiguous-cases)
+      - [Brand vs Product name overlap](#brand-vs-product-name-overlap)
+      - [Marketing terms](#marketing-terms)
+      - [Bundles](#bundles)
+      - [Accessories](#accessories)
 
 ## Introduction
 
@@ -226,10 +230,20 @@ If still unclear, mark confidence as `Low` and do not annotate.
 
 ### Common Ambiguous Cases
 
-- Brand vs Product name overlap:
-  - “Apple Watch” -> `PRODUCT`
-  - “Apple” -> `BRAND`
-- Marketing terms:
-  - “Best-in-class performance” -> Do not annotate
-- Bundles:
-  - Annotate each product separately if clearly listed. E.g., `Android 15 Tablet` 30GB RAM 128GB ROM 1TB TF, 2025 Electronics Tablets 10.1 Inch 8000mAh with `Keyboard Mouse`, 2.0GHz, 5G WiFi, BT 5.0, GMS Certified, Incell Display, Gemini AI - Rose Gold/Pink
+#### Brand vs Product name overlap
+
+- “Apple Watch” -> `PRODUCT`
+- “Apple” -> `BRAND`
+
+#### Marketing terms
+
+- “Best-in-class performance” -> Do not annotate
+
+#### Bundles
+
+- Annotate each product separately if clearly listed. E.g., `Android 15 Tablet` 30GB RAM 128GB ROM 1TB TF, 2025 Electronics Tablets 10.1 Inch 8000mAh with `Keyboard Mouse`, 2.0GHz, 5G WiFi, BT 5.0, GMS Certified, Incell Display, Gemini AI - Rose Gold/Pink
+
+#### Accessories
+
+- For replacement or accessory products, label the physical item as `PRODUCT`.
+- Compatibility lists, part numbers, and replacement indicators are `FEATURE`s.
