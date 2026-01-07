@@ -1,6 +1,6 @@
-# Labeling Guide for E-Commerce NER Project (v0.3)
+# Labeling Guide for E-Commerce NER Project (v0.4)
 
-- [Labeling Guide for E-Commerce NER Project (v0.3)](#labeling-guide-for-e-commerce-ner-project-v03)
+- [Labeling Guide for E-Commerce NER Project (v0.4)](#labeling-guide-for-e-commerce-ner-project-v04)
   - [Introduction](#introduction)
   - [Task Guidelines](#task-guidelines)
   - [Entity-Specific Examples](#entity-specific-examples)
@@ -12,6 +12,7 @@
     - [SIZE](#size)
   - [Span-Selection Rules](#span-selection-rules)
   - [Confidence Field](#confidence-field)
+  - [Comments Section](#comments-section)
   - [Ambiguity Rules](#ambiguity-rules)
     - [Misspellings](#misspellings)
     - [Conflict Resolution](#conflict-resolution)
@@ -31,7 +32,7 @@ The primary objective of this task is to systematically identify and annotate ke
 
 ## Task Guidelines
 
-Below are the guidelines for handling edge-case labeling across all entities in this project. For this task, Named Entity Recognition (NER) will be applied to all entity types, accompanied by a confidence score for each data point.
+Below are the guidelines for handling edge-case labeling across all entities in this project. For this task, Named Entity Recognition (NER) will be applied to all entity types, accompanied by a confidence score for each data point. Optionally, a comment can be written if there are issues or concerns with labeling.
 
 Entity Types
 
@@ -205,6 +206,10 @@ Each sample (data point) must include a confidence label. This will be used for 
 - `Low` - Ambiguous case or borderline decision.
 
 If you cannot annotate a sample at all, label the confidence as `Low` and do not annotate.
+
+## Comments Section
+
+The comments box is used for when a label is either `Medium` or `Low`. Comments are optional, but it is **strongly recommended** to write down what ambiguity you're facing.
 
 ## Ambiguity Rules
 
