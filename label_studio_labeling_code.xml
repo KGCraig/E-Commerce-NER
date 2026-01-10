@@ -1,0 +1,24 @@
+<View>
+  <Labels name="label" toName="text">
+    <Label value="PRODUCT" background="red"/>
+    <Label value="BRAND" background="gold"/>
+    <Label value="PRICE" background="green"/>
+    <Label value="FEATURE" background="greenyellow"/>
+    <Label value="COLOR" background="hotpink"/>
+    <Label value="SIZE" background="lightseagreen"/>	
+  </Labels>
+
+  <Text name="text" value="$text"/>
+  
+    <Choices name="confidence" toName="text" required="true" choice="single">
+    <Choice value="High"/>
+    <Choice value="Medium"/>
+    <Choice value="Low"/>
+  </Choices>
+  
+  <Header value="Comments:" />
+  <TextArea name="comments" toName="text" 
+            placeholder="Write any issues or uncertainties in here." 
+            rows="2" 
+            editable="true" />
+</View>

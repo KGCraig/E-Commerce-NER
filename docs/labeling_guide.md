@@ -1,8 +1,9 @@
-# Labeling Guide for E-Commerce NER Project (v0.4)
+# Labeling Guide for E-Commerce NER Project (v0.5)
 
-- [Labeling Guide for E-Commerce NER Project (v0.4)](#labeling-guide-for-e-commerce-ner-project-v04)
+- [Labeling Guide for E-Commerce NER Project (v0.5)](#labeling-guide-for-e-commerce-ner-project-v05)
   - [Introduction](#introduction)
   - [Task Guidelines](#task-guidelines)
+  - [Span-Selection Rules](#span-selection-rules)
   - [Entity-Specific Examples](#entity-specific-examples)
     - [PRODUCT](#product)
     - [BRAND](#brand)
@@ -10,17 +11,17 @@
     - [FEATURE](#feature)
     - [COLOR](#color)
     - [SIZE](#size)
-  - [Span-Selection Rules](#span-selection-rules)
   - [Confidence Field](#confidence-field)
-  - [Comments Section](#comments-section)
+  - [Comments Box](#comments-box)
   - [Ambiguity Rules](#ambiguity-rules)
     - [Misspellings](#misspellings)
-    - [Conflict Resolution](#conflict-resolution)
+    - [Conflict Resolution and Overlapping Labels](#conflict-resolution-and-overlapping-labels)
     - [Common Ambiguous Cases](#common-ambiguous-cases)
-      - [Brand vs Product name overlap](#brand-vs-product-name-overlap)
+      - [Brand vs Product Name Overlap](#brand-vs-product-name-overlap)
       - [Marketing terms](#marketing-terms)
       - [Bundles](#bundles)
       - [Accessories](#accessories)
+      - [Packs](#packs)
 
 ## Introduction
 
@@ -44,6 +45,24 @@ Entity Types
 | `FEATURE` | Product characteristic or specification. | “128GB storage”, “water-resistant” | Do not annotate marketing phrases such as “Top-rated product”. |
 | `COLOR` | The color of the product. | “Champagne White”, “black” | Include the entire description of the color. E.g. include “Champagne” in “Champagne White” |
 | `SIZE` | The size of the product. | “12x20 inch”, “Size 10” | Do not annotate size claims. E.g. “Compact size”. |
+
+## Span-Selection Rules
+
+These are the global span rules across all entities.
+
+Annotate the smallest complete span that fully represents the entity.
+
+- Do not include surrounding punctuation unless necessary.
+- Avoid overlapping entities. For more info, see [Conflict Resolution and Overlapping Labels](#conflict-resolution-and-overlapping-labels).
+- Do not include unnecessary whitespace in your span.
+
+**Correct Example:**
+
+`Google` `Chromecast (3rd Generation) Media Streamer` - `Black`
+
+**Incorrect Example:**
+
+`Google Chromecast (3rd Generation) Media Streamer - Black` — Do not annotate the hyphens or the extra whitespaces here.
 
 ## Entity-Specific Examples
 
@@ -117,12 +136,13 @@ Entity Types
 
 ### FEATURE
 
-**Definition:** A product attribute or specification, such as functional characteristics (e.g., Wi-Fi, AI-powered, etc.), that defines its key features.
+**Definition:** A product attribute, feature, or specification, such as functional characteristics (e.g., Wi-Fi, AI-powered, etc.), that defines its key features.
 
 **Include:**
 
 - Material, capacity, compatibility
 - Technical specs that are clearly descriptive. (No marketing claims).
+- Product model names that are NOT explicitly a part of the product. E.g. "USB Charger for Samsung Galaxy S25, S25+, S25 Ultra, S25 Edge, S25 FE". The `Product` is the charger, not the phone models.
 
 **Exclude:**
 
@@ -162,13 +182,14 @@ If a multi-word phrase clearly represents a single color option, annotate it as 
 
 ### SIZE
 
-**Definition:** The explicit, measurable dimensions (such as length, width, height, or standardized size values) of a product.
+**Definition:** The explicit, measurable dimensions (such as length, width, height, or standardized size values) of a product, as well as the capacity (such as volume) of a product.
 
 **Include:**
 
 - Dimensions (E.g., 10 x 12cm, 12 inches)
 - Capacity (E.g., 500ml, 2L)
 - Apparel sizes (E.g., Size 10, Small)
+- Range of sizes/volumes (E.g. 5 - 6 Gallons). The hypehen is allowed in the span in this case.
 
 **Exclude:**
 
@@ -181,22 +202,6 @@ If a multi-word phrase clearly represents a single color option, annotate it as 
 - “Extra-Large” -> FEATURE
 - “Large enough for families” -> Do not annotate
 
-## Span-Selection Rules
-
-Annotate the smallest complete span that fully represents the entity.
-
-- Do not include surrounding punctuation unless necessary.
-- Avoid overlapping entities unless explicitly required.
-- Do not include unnecessary whitespace in your span.
-
-**Correct Example:**
-
-`Google` `Chromecast (3rd Generation) Media Streamer` - `Black`
-
-**Incorrect Example:**
-
-`Google Chromecast (3rd Generation) Media Streamer - Black` — Do not annotate the hyphens or the extra whitespaces here.
-
 ## Confidence Field
 
 Each sample (data point) must include a confidence label. This will be used for evaluation and audit.
@@ -205,11 +210,11 @@ Each sample (data point) must include a confidence label. This will be used for 
 - `Medium` - Minor uncertainty, guidelines still apply.
 - `Low` - Ambiguous case or borderline decision.
 
-If you cannot annotate a sample at all, label the confidence as `Low` and do not annotate.
+If you cannot annotate a sample at all, label the confidence as `Low` and do not annotate. Optionally, you may add a comment to explain the reasoning behind your confidence level, or add any notes.
 
-## Comments Section
+## Comments Box
 
-The comments box is used for when a label is either `Medium` or `Low`. Comments are optional, but it is **strongly recommended** to write down what ambiguity you're facing.
+The comments box can optionally be used for a label of any confidence level to write down notes or anything unusual/confusing. However, if the confidence level is either `Medium` or `Low`, comments are **strongly recommended** to ensure any ambiguities can be cleared up in the future.
 
 ## Ambiguity Rules
 
@@ -223,7 +228,9 @@ The comments box is used for when a label is either `Medium` or `Low`. Comments 
 - Annotate misspelled words if they **clearly** represent an entity.
 - Mark confidence as `Low` for any misspellings.
 
-### Conflict Resolution
+### Conflict Resolution and Overlapping Labels
+
+Do NOT put multiple entities onto one label. There should be no label overlap at all.
 
 If an entity could fit multiple labels:
 
@@ -235,7 +242,7 @@ If still unclear, mark confidence as `Low` and do not annotate.
 
 ### Common Ambiguous Cases
 
-#### Brand vs Product name overlap
+#### Brand vs Product Name Overlap
 
 - “Apple Watch” -> `PRODUCT`
 - “Apple” -> `BRAND`
@@ -252,3 +259,7 @@ If still unclear, mark confidence as `Low` and do not annotate.
 
 - For replacement or accessory products, label the physical item as `PRODUCT`.
 - Compatibility lists, part numbers, and replacement indicators are `FEATURE`s.
+
+#### Packs
+
+- If there is a number for the amount of items (3 pack, 2 piece set), label this as a `FEATURE`. (E.g. Vacmaster 5 - 6 Gallon Standard Dust Bag, `3 Pack`, VDBS 10.99) -> `3 Pack` is labeled as a `FEATURE`.
