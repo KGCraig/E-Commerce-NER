@@ -1,6 +1,6 @@
-# Labeling Guide for E-Commerce NER Project (v0.5)
+# Labeling Guide for E-Commerce NER Project (v0.6)
 
-- [Labeling Guide for E-Commerce NER Project (v0.5)](#labeling-guide-for-e-commerce-ner-project-v05)
+- [Labeling Guide for E-Commerce NER Project (v0.6)](#labeling-guide-for-e-commerce-ner-project-v06)
   - [Introduction](#introduction)
   - [Task Guidelines](#task-guidelines)
   - [Span-Selection Rules](#span-selection-rules)
@@ -53,7 +53,7 @@ These are the global span rules across all entities.
 Annotate the smallest complete span that fully represents the entity.
 
 - Do not include surrounding punctuation unless necessary.
-- Avoid overlapping entities. For more info, see [Conflict Resolution and Overlapping Labels](#conflict-resolution-and-overlapping-labels).
+- Avoid overlapping entities unless absolutely necessary. For more info, see [Conflict Resolution and Overlapping Labels](#conflict-resolution-and-overlapping-labels).
 - Do not include unnecessary whitespace in your span.
 
 **Correct Example:**
@@ -230,9 +230,11 @@ The comments box can optionally be used for a label of any confidence level to w
 
 ### Conflict Resolution and Overlapping Labels
 
-Do NOT put multiple entities onto one label. There should be no label overlap at all.
+Avoid giving one span multiple entities unless absolutely necessary.
 
-If an entity could fit multiple labels:
+E.g. "Men's Hellcat 8" Cm Boot". The size is in the middle of the product name, which forces you to use overlapping entities. This is a case where using a `PRODUCT` label, as well as an overlapping `SIZE` label would be advised.
+
+If a span itself could fit multiple labels:
 
 1. Prioritize `PRODUCT` first
 2. Then `BRAND`
