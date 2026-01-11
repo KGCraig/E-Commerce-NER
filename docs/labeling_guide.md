@@ -1,6 +1,6 @@
-# Labeling Guide for E-Commerce NER Project (v0.6)
+# Labeling Guide for E-Commerce NER Project (v0.7)
 
-- [Labeling Guide for E-Commerce NER Project (v0.6)](#labeling-guide-for-e-commerce-ner-project-v06)
+- [Labeling Guide for E-Commerce NER Project (v0.7)](#labeling-guide-for-e-commerce-ner-project-v07)
   - [Introduction](#introduction)
   - [Task Guidelines](#task-guidelines)
   - [Span-Selection Rules](#span-selection-rules)
@@ -74,6 +74,8 @@ Annotate the smallest complete span that fully represents the entity.
 
 - Full product names.
 - Model names that are part of the product.
+- Products that include words that are directly related to the product. (E.g. `Men's` in Men's Boots, `Women's` in Women's Shirt, `Replacement` Replacement Battery) -> All of these are a part of the `PRODUCT`.
+  - Do not use `FEATURE` for these words if this is the case.
 
 **Exclude:**
 
