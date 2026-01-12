@@ -1,6 +1,6 @@
-# Labeling Guide for E-Commerce NER Project (v0.8)
+# Labeling Guide for E-Commerce NER Project (v0.9)
 
-- [Labeling Guide for E-Commerce NER Project (v0.8)](#labeling-guide-for-e-commerce-ner-project-v08)
+- [Labeling Guide for E-Commerce NER Project (v0.9)](#labeling-guide-for-e-commerce-ner-project-v09)
   - [Introduction](#introduction)
   - [Task Guidelines](#task-guidelines)
   - [Span-Selection Rules](#span-selection-rules)
@@ -97,7 +97,7 @@ Annotate the smallest complete span that fully represents the entity.
 
 **Definition:** The manufacturer, brand, or company responsible for producing the product. This does not include the retailer (e.g., Amazon, Best Buy, Costco).
 
-**Include:**“"
+**Include:**
 
 - Manufacturer names.
 - Brand names that are explicitly mentioned.
@@ -105,11 +105,13 @@ Annotate the smallest complete span that fully represents the entity.
 **Exclude:**
 
 - Retailers, unless they are also the brand.
+- Brand names that are in compatibility lists. (E.g. USB Charger for Sony PlayStation 5 Controller) Label that as `FEATURE` instead.
 
 **Examples:**
 
 - “Samsung” -> `BRAND`
 - “Sony” -> `BRAND`
+- USB Charger for `Sony PlayStation 5 Controller` -> `FEATURE`
 
 ---
 
@@ -143,7 +145,8 @@ Annotate the smallest complete span that fully represents the entity.
 
 **Include:**
 
-- Material, capacity, compatibility
+- Material, capacity, compatibility.
+- Brand names that act as compatibility parts.
 - Technical specs that are clearly descriptive. (No marketing claims).
 - Product model names that are NOT explicitly a part of the product. E.g. "USB Charger for Samsung Galaxy S25, S25+, S25 Ultra, S25 Edge, S25 FE". The `Product` is the charger, not the phone models.
 
@@ -167,6 +170,7 @@ Annotate the smallest complete span that fully represents the entity.
 - The name of the specific color. This includes:
   - Single colors (Black, White)
   - Compound colors (Titanium Grey, Midnight Blue)
+  - Brand colors (E.g. Tiffany Blue, Pantone 2685C)
 
 **Exclude:**
 
