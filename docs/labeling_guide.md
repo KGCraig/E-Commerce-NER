@@ -1,6 +1,6 @@
-# Labeling Guide for E-Commerce NER Project (v0.7)
+# Labeling Guide for E-Commerce NER Project (v0.8)
 
-- [Labeling Guide for E-Commerce NER Project (v0.7)](#labeling-guide-for-e-commerce-ner-project-v07)
+- [Labeling Guide for E-Commerce NER Project (v0.8)](#labeling-guide-for-e-commerce-ner-project-v08)
   - [Introduction](#introduction)
   - [Task Guidelines](#task-guidelines)
   - [Span-Selection Rules](#span-selection-rules)
@@ -53,8 +53,9 @@ These are the global span rules across all entities.
 Annotate the smallest complete span that fully represents the entity.
 
 - Do not include surrounding punctuation unless necessary.
-- Avoid overlapping entities unless absolutely necessary. For more info, see [Conflict Resolution and Overlapping Labels](#conflict-resolution-and-overlapping-labels).
+- Do not label the same word more than once unless absolutely necessary.
 - Do not include unnecessary whitespace in your span.
+- Avoid creating overlapping labels unless absolutely necessary. For more info, see [Conflict Resolution and Overlapping Labels](#conflict-resolution-and-overlapping-labels).
 
 **Correct Example:**
 
@@ -96,7 +97,7 @@ Annotate the smallest complete span that fully represents the entity.
 
 **Definition:** The manufacturer, brand, or company responsible for producing the product. This does not include the retailer (e.g., Amazon, Best Buy, Costco).
 
-**Include:**
+**Include:**“"
 
 - Manufacturer names.
 - Brand names that are explicitly mentioned.
@@ -228,7 +229,8 @@ The comments box can optionally be used for a label of any confidence level to w
 
 - Annotate as written, even if the word appears misspelled.
 - Annotate misspelled words if they **clearly** represent an entity.
-- Mark confidence as `Low` for any misspellings.
+- If the misspelling is very minor (E.g. "Shoe" instead of "Shoes" for a pair of shoes), annotate as normal.
+- Mark confidence as `Low` for any severe misspellings. (E.g. "Balk" instead of "Black".)
 
 ### Conflict Resolution and Overlapping Labels
 
