@@ -1,8 +1,9 @@
-# Labeling Guide for E-Commerce NER Project (v0.9)
+# Labeling Guide for E-Commerce NER Project (v1.0)
 
-- [Labeling Guide for E-Commerce NER Project (v0.9)](#labeling-guide-for-e-commerce-ner-project-v09)
+- [Labeling Guide for E-Commerce NER Project (v1.0)](#labeling-guide-for-e-commerce-ner-project-v10)
   - [Introduction](#introduction)
   - [Task Guidelines](#task-guidelines)
+  - [Entity Types](#entity-types)
   - [Span-Selection Rules](#span-selection-rules)
   - [Entity-Specific Examples](#entity-specific-examples)
     - [PRODUCT](#product)
@@ -25,17 +26,17 @@
 
 ## Introduction
 
-E-commerce merchants frequently upload poorly structured or overly vague product descriptions, which can hinder consumers from quickly identifying whether an item matches their needs or preferences.
+E-commerce merchants often use vague or unstructured product descriptions, which may hinder consumers from efficiently determining if an item meets their needs or preferences.
 
-By developing a labeled dataset with standardized keywords, we can improve search accuracy and discovery, enabling consumers to find products more efficiently through natural language queries.
+To improve search accuracy and discoverability of products, this project will focus on creating a dataset of annotated standardized keywords.
 
-The primary objective of this task is to systematically identify and annotate key entities within e-commerce product descriptions. Labels should adhere strictly to the provided definitions, prioritizing consistency and adherence to guidelines over subjective guesswork. In ambiguous cases, annotators should consult the Ambiguity Rules section for clarification.
+The goal is to systematically annotate key entities in product descriptions, ensuring labels match the definitions provided.
 
 ## Task Guidelines
 
-Below are the guidelines for handling edge-case labeling across all entities in this project. For this task, Named Entity Recognition (NER) will be applied to all entity types, accompanied by a confidence score for each data point. Optionally, a comment can be written if there are issues or concerns with labeling.
+For this project, Named Entity Recognition (NER) entities will be applied to different parts of a product description, assigning a confidence score per data point. Optionally, a comment can be written for any entry. In ambiguous cases, annotators should consult the [Ambiguity Rules](#ambiguity-rules) section for clarification.
 
-Entity Types
+## Entity Types
 
 | Entity | Definition | Examples | Notes |
 | --- | --- | --- | --- |
@@ -43,19 +44,18 @@ Entity Types
 | `BRAND` | Manufacturer or brand. | “Sony”, “Apple” | Do not include retailer names unless they are the brand. |
 | `PRICE` | Monetary Value. | “$29.99”, “USD 120”, “Thirty-nine dollars and ninety-nine cents” | Include numeric and spelled-out versions of prices. |
 | `FEATURE` | Product characteristic or specification. | “128GB storage”, “water-resistant” | Do not annotate marketing phrases such as “Top-rated product”. |
-| `COLOR` | The color of the product. | “Champagne White”, “black” | Include the entire description of the color. E.g. include “Champagne” in “Champagne White” |
-| `SIZE` | The size of the product. | “12x20 inch”, “Size 10” | Do not annotate size claims. E.g. “Compact size”. |
+| `COLOR` | The color of the product. | “Champagne White”, “black” | Include the entire description of the color. E.g., include “Champagne” in “Champagne White” |
+| `SIZE` | The size of the product. | “12x20 inch”, “Size 10” | Do not annotate size claims. E.g., “Compact size”. |
 
 ## Span-Selection Rules
 
-These are the global span rules across all entities.
+These are the global span rules for all entity types.
 
-Annotate the smallest complete span that fully represents the entity.
-
-- Do not include surrounding punctuation unless necessary.
-- Do not label the same word more than once unless absolutely necessary.
-- Do not include unnecessary whitespace in your span.
-- Avoid creating overlapping labels unless absolutely necessary. For more info, see [Conflict Resolution and Overlapping Labels](#conflict-resolution-and-overlapping-labels).
+- Annotate the smallest complete span that fully represents the entity.
+- Do not include surrounding punctuation unless required.
+- Do not label the same word more than once unless absolutely needed.
+- Do not include unnecessary whitespace in your span; Whitespace should only be included if there is a natural space between words.
+- Avoid creating overlapping labels unless absolutely necessary. For more info, see Conflict Resolution and Overlapping Labels.more info, see [Conflict Resolution and Overlapping Labels](#conflict-resolution-and-overlapping-labels).
 
 **Correct Example:**
 
@@ -63,7 +63,7 @@ Annotate the smallest complete span that fully represents the entity.
 
 **Incorrect Example:**
 
-`Google Chromecast (3rd Generation) Media Streamer - Black` — Do not annotate the hyphens or the extra whitespaces here.
+`Google Chromecast (3rd Generation) Media Streamer - Black` - Do not annotate the hyphens or the extra whitespaces here.
 
 ## Entity-Specific Examples
 
@@ -75,27 +75,28 @@ Annotate the smallest complete span that fully represents the entity.
 
 - Full product names.
 - Model names that are part of the product.
-- Products that include words that are directly related to the product. (E.g. `Men's` in Men's Boots, `Women's` in Women's Shirt, `Replacement` Replacement Battery) -> All of these are a part of the `PRODUCT`.
+- Products that include words that are directly related to the product. (E.g., `Men's` in Men's Boots, `Women's` in Women's Shirt, `Replacement` Replacement Battery) -> All of these are a part of the `PRODUCT`.
   - Do not use `FEATURE` for these words if this is the case.
 
 **Exclude:**
 
 - Generic references (e.g., “the product”, “item”)
-- Brand names, unless they are clearly a part of the product. (e.g., “Nintendo Switch 2 System” – “Nintendo” is included in the product label).
+- Brand names, unless they are clearly a part of the product. (e.g., “Nintendo Switch 2 System” - “Nintendo” is included in the product label).
+
+**Descriptive Product Rule:**
+Annotate the first or most descriptive mention only. If the same product is referred to multiple times using different wording, annotate only the most descriptive mention and ignore subsequent references. For example, when comparing “USB Charger” to “USB-C Charging Cable”, the latter (USB-C Charging Cable) should be the only product label.
 
 **Examples:**
 
-- “EarPods Headphones” -> `PRODUCT` — (Notice that “Apple” was excluded from the product label).
+- “Apple EarPods Headphones” = “EarPods Headphones” -> `PRODUCT` - (Notice that “Apple” was excluded from the product label).
 - “Quencher H2.0 Tumbler” -> `PRODUCT`
-- “Nintendo Switch 2 System” -> `PRODUCT` — (An example where the brand name is part of the product).
-
-**Rule:** Annotate the first or most descriptive mention only. If the same product is referred to multiple times using different wording, annotate only the most descriptive mention and ignore subsequent references. For example, when comparing "USB Charger" to "USB-C Charging Cable", the latter (USB-C Charging Cable) should be the only product label.
+- “Nintendo Switch 2 System” -> `PRODUCT` - (An example where the brand name is part of the product).
 
 ---
 
 ### BRAND
 
-**Definition:** The manufacturer, brand, or company responsible for producing the product. This does not include the retailer (e.g., Amazon, Best Buy, Costco).
+**Definition:** The manufacturer, brand, or company responsible for producing the product. This does not include the retailer (e.g., Amazon).
 
 **Include:**
 
@@ -105,7 +106,7 @@ Annotate the smallest complete span that fully represents the entity.
 **Exclude:**
 
 - Retailers, unless they are also the brand.
-- Brand names that are in compatibility lists. (E.g. USB Charger for Sony PlayStation 5 Controller) Label that as `FEATURE` instead.
+- Brand names that are in compatibility lists. (E.g., USB Charger for Sony PlayStation 5 Controller) Label that as `FEATURE` instead.
 
 **Examples:**
 
@@ -117,7 +118,7 @@ Annotate the smallest complete span that fully represents the entity.
 
 ### PRICE
 
-**Definition:** The monetary value representing the cost of the product.
+**Definition:** The price of the product.
 
 **Include:**
 
@@ -170,33 +171,33 @@ Annotate the smallest complete span that fully represents the entity.
 - The name of the specific color. This includes:
   - Single colors (Black, White)
   - Compound colors (Titanium Grey, Midnight Blue)
-  - Brand colors (E.g. Tiffany Blue, Pantone 2685C)
+  - Brand colors (E.g., Tiffany Blue, Pantone 2685C)
 
 **Exclude:**
 
 - Materials, unless clearly used as color. For example, “titanium frame” would be a `FEATURE`, not a `COLOR`!
 - Metaphorical descriptions, such as “ocean-inspired hues”.
 
+**Multi-Word Color Rule:**
+If a multi-word phrase clearly represents a single color option, annotate it as one COLOR span. Be sure to annotate complete colors separately from each other.
+
 **Examples:**
 
 - “Rose Gold” -> `COLOR`
 - “Black” -> `COLOR`
 
-**Rule:**
-If a multi-word phrase clearly represents a single color option, annotate it as one `COLOR` span. Be sure to annotate colors separately from each other.
-
 ---
 
 ### SIZE
 
-**Definition:** The explicit, measurable dimensions (such as length, width, height, or standardized size values) of a product, as well as the capacity (such as volume) of a product.
+**Definition:** The explicit, measurable dimensions or capacity of a product.
 
 **Include:**
 
 - Dimensions (E.g., 10 x 12cm, 12 inches)
 - Capacity (E.g., 500ml, 2L)
 - Apparel sizes (E.g., Size 10, Small)
-- Range of sizes/volumes (E.g. 5 - 6 Gallons). The hypehen is allowed in the span in this case.
+- Range of sizes/volumes (E.g., 5 - 6 Gallons). The hypehen is allowed in the span in this case.
 
 **Exclude:**
 
@@ -205,23 +206,24 @@ If a multi-word phrase clearly represents a single color option, annotate it as 
 
 **Examples:**
 
-- “15 x 20 Inch” -> SIZE
-- “Extra-Large” -> FEATURE
+- “15 x 20 Inch” -> `SIZE`
+- “Extra-Large” or  -> `FEATURE`
+- “XL” -> `FEATURE` (if not standardized), “XL” -> `SIZE` (if standardized, such as apparel sizes)
 - “Large enough for families” -> Do not annotate
 
 ## Confidence Field
 
-Each sample (data point) must include a confidence label. This will be used for evaluation and audit.
+Each data point must include a confidence label. This will be used for evaluation and audit.
 
 - `High` - Clear entity, no ambiguity.
 - `Medium` - Minor uncertainty, guidelines still apply.
 - `Low` - Ambiguous case or borderline decision.
 
-If you cannot annotate a sample at all, label the confidence as `Low` and do not annotate. Optionally, you may add a comment to explain the reasoning behind your confidence level, or add any notes.
+If you cannot annotate the entire data point at all, label the confidence as `Low` and do not annotate. Optionally, you may add a comment to explain the reasoning behind your confidence level or add any notes.
 
 ## Comments Box
 
-The comments box can optionally be used for a label of any confidence level to write down notes or anything unusual/confusing. However, if the confidence level is either `Medium` or `Low`, comments are **strongly recommended** to ensure any ambiguities can be cleared up in the future.
+The comments box can be used to write down notes or anything unusual/confusing. However, if the confidence level is either `Medium` or `Low`, comments are **strongly recommended** to ensure any ambiguities can be resolved in the future.
 
 ## Ambiguity Rules
 
@@ -233,14 +235,14 @@ The comments box can optionally be used for a label of any confidence level to w
 
 - Annotate as written, even if the word appears misspelled.
 - Annotate misspelled words if they **clearly** represent an entity.
-- If the misspelling is very minor (E.g. "Shoe" instead of "Shoes" for a pair of shoes), annotate as normal.
-- Mark confidence as `Low` for any severe misspellings. (E.g. "Balk" instead of "Black".)
+- If the misspelling is very minor (E.g., "Shoe" instead of "Shoes" for a pair of shoes), annotate as normal.
+- Mark confidence as `Low` for any severe misspellings. (E.g., "Balk" instead of "Black".)
 
 ### Conflict Resolution and Overlapping Labels
 
-Avoid giving one span multiple entities unless absolutely necessary.
+Avoid applying multiple entities to a span unless absolutely necessary.
 
-E.g. "Men's Hellcat 8" Cm Boot". The size is in the middle of the product name, which forces you to use overlapping entities. This is a case where using a `PRODUCT` label, as well as an overlapping `SIZE` label would be advised.
+E.g. “Men’s Hellcat 8” Cm Boot". The size is in the middle of the product name, which forces you to use overlapping entities. This is a case where using a `PRODUCT` label, as well as an overlapping `SIZE` label, would be suggested.
 
 If a span itself could fit multiple labels:
 
@@ -272,4 +274,4 @@ If still unclear, mark confidence as `Low` and do not annotate.
 
 #### Packs
 
-- If there is a number for the amount of items (3 pack, 2 piece set), label this as a `FEATURE`. (E.g. Vacmaster 5 - 6 Gallon Standard Dust Bag, `3 Pack`, VDBS 10.99) -> `3 Pack` is labeled as a `FEATURE`.
+- If there is a number for the amount of items (3-pack, 2-piece set), label this as a `FEATURE`. (E.g., Vacmaster 5 - 6 Gallon Standard Dust Bag, `3 Pack`, VDBS 10.99) -> `3 Pack` is labeled as a `FEATURE`.
