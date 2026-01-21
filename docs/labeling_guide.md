@@ -1,6 +1,6 @@
-# Labeling Guide for E-Commerce NER Project (v1.0)
+# Labeling Guide for E-Commerce NER Project (v1.1)
 
-- [Labeling Guide for E-Commerce NER Project (v1.0)](#labeling-guide-for-e-commerce-ner-project-v10)
+- [Labeling Guide for E-Commerce NER Project (v1.1)](#labeling-guide-for-e-commerce-ner-project-v11)
   - [Introduction](#introduction)
   - [Task Guidelines](#task-guidelines)
   - [Entity Types](#entity-types)
@@ -22,7 +22,7 @@
       - [Marketing terms](#marketing-terms)
       - [Bundles](#bundles)
       - [Accessories](#accessories)
-      - [Packs](#packs)
+      - [Packs and Multiple Items](#packs-and-multiple-items)
 
 ## Introduction
 
@@ -55,7 +55,7 @@ These are the global span rules for all entity types.
 - Do not include surrounding punctuation unless required.
 - Do not label the same word more than once unless absolutely needed.
 - Do not include unnecessary whitespace in your span; Whitespace should only be included if there is a natural space between words.
-- Avoid creating overlapping labels unless absolutely necessary. For more info, see Conflict Resolution and Overlapping Labels.more info, see [Conflict Resolution and Overlapping Labels](#conflict-resolution-and-overlapping-labels).
+- See [Conflict Resolution and Overlapping Labels](#conflict-resolution-and-overlapping-labels) for rules on overlapping entities.
 
 **Correct Example:**
 
@@ -240,9 +240,20 @@ The comments box can be used to write down notes or anything unusual/confusing. 
 
 ### Conflict Resolution and Overlapping Labels
 
-Avoid applying multiple entities to a span unless absolutely necessary.
+Spans may have multiple entities under certain conditions. It is generally advised to avoid overlapping entities too often to keep annotations clean.
 
-E.g. “Men’s Hellcat 8” Cm Boot". The size is in the middle of the product name, which forces you to use overlapping entities. This is a case where using a `PRODUCT` label, as well as an overlapping `SIZE` label, would be suggested.
+E.g. “Men’s Hellcat 8” Cm Boot". The size is in the middle of the product name, which calls for overlapping entities. This is a case where using a `PRODUCT` label, as well as an overlapping `SIZE` label, would be suggested.
+
+The only spans that are allowed to overlap with each other are:
+
+- `PRODUCT` + `COLOR` (e.g., “Sony Dualsense Purple Controller")
+- `PRODUCT` + `SIZE` (e.g., “Men’s Hellcat 8” Cm Boot")
+
+Do **not** overlap:
+
+- `PRODUCT` and `FEATURE` or vice versa.
+- `PRODUCT` and `BRAND` or vice versa.
+- `BRAND` and `FEATURE` or vice versa.
 
 If a span itself could fit multiple labels:
 
@@ -272,6 +283,6 @@ If still unclear, mark confidence as `Low` and do not annotate.
 - For replacement or accessory products, label the physical item as `PRODUCT`.
 - Compatibility lists, part numbers, and replacement indicators are `FEATURE`s.
 
-#### Packs
+#### Packs and Multiple Items
 
 - If there is a number for the amount of items (3-pack, 2-piece set), label this as a `FEATURE`. (E.g., Vacmaster 5 - 6 Gallon Standard Dust Bag, `3 Pack`, VDBS 10.99) -> `3 Pack` is labeled as a `FEATURE`.
