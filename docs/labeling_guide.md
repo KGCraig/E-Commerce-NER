@@ -1,6 +1,6 @@
-# Labeling Guide for E-Commerce NER Project (v1.1)
+# Labeling Guide for E-Commerce NER Project (v1.2)
 
-- [Labeling Guide for E-Commerce NER Project (v1.1)](#labeling-guide-for-e-commerce-ner-project-v11)
+- [Labeling Guide for E-Commerce NER Project (v1.2)](#labeling-guide-for-e-commerce-ner-project-v12)
   - [Introduction](#introduction)
   - [Task Guidelines](#task-guidelines)
   - [Entity Types](#entity-types)
@@ -18,6 +18,7 @@
     - [Misspellings](#misspellings)
     - [Conflict Resolution and Overlapping Labels](#conflict-resolution-and-overlapping-labels)
     - [Common Ambiguous Cases](#common-ambiguous-cases)
+      - [Gendered Clothing](#gendered-clothing)
       - [Brand vs Product Name Overlap](#brand-vs-product-name-overlap)
       - [Marketing terms](#marketing-terms)
       - [Bundles](#bundles)
@@ -251,7 +252,7 @@ The only spans that are allowed to overlap with each other are:
 
 Do **not** overlap:
 
-- `PRODUCT` and `FEATURE` or vice versa.
+- `PRODUCT` and `FEATURE` or vice versa UNLESS the `FEATURE` span is a gender (e.g., "Men's," "Women")
 - `PRODUCT` and `BRAND` or vice versa.
 - `BRAND` and `FEATURE` or vice versa.
 
@@ -264,6 +265,10 @@ If a span itself could fit multiple labels:
 If still unclear, mark confidence as `Low` and do not annotate.
 
 ### Common Ambiguous Cases
+
+#### Gendered Clothing
+
+For clothes, the "Men's," "Women's," and "Unisex" portions are important descriptors that should be included in a `FEATURE` span. If needed, this may overlap with a `PRODUCT` span.
 
 #### Brand vs Product Name Overlap
 
