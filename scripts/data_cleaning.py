@@ -1,8 +1,25 @@
 import pandas as pd
+from pathlib import Path
 
 def main():
+    # 0. Get paths
+    script_dir = Path(__file__).resolve().parent 
+    root = script_dir.parent
+    
+    data_path = root / "data"
+    raw_data_path = data_path / "raw"
+    clean_data_path = data_path / "processed"
+
+    # Ensure the output directory exists
+    clean_data_path.mkdir(parents=True, exist_ok=True)
+
     # 1. Load data
-    df = pd.read_csv('../data/raw/amazon_products.csv', nrows=50000)  # Loads 50k rows from the dataset.
+    csv_input = raw_data_path / "amazon_products.csv"
+    if not csv_input.exists():
+        print(f"Error: Could not find file at {csv_input}")
+        return
+
+    df = pd.read_csv(csv_input, nrows=50000)  # Loads 50k rows from the dataset.
 
     # 2. Define sampling parameters
     target_sample_size = 150
@@ -22,8 +39,10 @@ def main():
     text_series = text_series.sample(frac=1, random_state=22)
 
     # 5. Export data
-    text_series.to_csv('../data/processed/amazon_products_cleaned.csv', index=False)
+    output_file = clean_data_path / "amazon_products_cleaned.csv"
+    text_series.to_csv(output_file, index=False)
     print(f"Success! Processed {len(text_series)} rows.")
+    print(f"File saved to: {output_file}")
 
 if __name__ == "__main__":
     main()
