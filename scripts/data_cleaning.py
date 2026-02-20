@@ -8,7 +8,7 @@ def main():
     
     data_path = root / "data"
     raw_data_path = data_path / "raw"
-    clean_data_path = data_path / "processed"
+    clean_data_path = data_path / "cleaned"
 
     # Ensure the output directory exists
     clean_data_path.mkdir(parents=True, exist_ok=True)
